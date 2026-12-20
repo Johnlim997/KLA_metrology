@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>KLA in the wafer fab</title>
-<meta name="claude:search" content="An interactive explainer of where KLA's metrology and inspection checks sit in a semiconductor wafer fabrication loop. Click through deposition, lithography, etching, cleaning, implant and polishing, move sliders to simulate readings, and see whether a wafer passes the quality gate or is held for rework. Schematic wafer cross-sections, a process flow rail and interview talking points.">
+<meta name="claude:search" content="An interactive explainer of where KLA's metrology and inspection checks sit in a semiconductor wafer fabrication loop. Click through deposition, lithography, etching, cleaning, implant and polishing, move sliders to simulate readings, and see whether a wafer passes the quality gate or is held for rework. Schematic wafer cross-sections, a process flow rail and interview talking points. In English or Simplified Chinese.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
 --claret:light-dark(#990f3d,#ef7097);--claretbg:light-dark(#f8d0da,#4a202c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .in{max-width:1240px;margin:auto}
 h1{font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:6px 0 14px;max-width:20ch}
@@ -22,11 +22,12 @@ p{margin:0 0 12px;max-width:68ch}
 .by{font-size:14px;color:var(--mute)}
 .lede{font-size:18px;color:var(--mute);max-width:60ch}
 .lede b{color:var(--teal)}
-button{font:600 15px "Libre Franklin",system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
+button{font:600 15px "Libre Franklin","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
 button:hover{border-color:var(--ink)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 button:disabled{opacity:.4;cursor:default}
 .pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lang{float:right;display:flex;gap:6px;margin:0 0 12px 16px}.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}:lang(zh) h1{letter-spacing:0;line-height:1.2;max-width:none;text-wrap:balance}:lang(zh) h2{line-height:1.25}@media(max-width:600px){.lang{float:none;margin:0 0 14px}}
 /* rail */
 .railwrap{display:flex;gap:8px;align-items:center;margin-top:22px}
 .rail{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;flex:1}
@@ -82,11 +83,13 @@ ol.pts{margin:0;padding-left:20px}ol.pts li{margin-bottom:10px}
 footer{font-size:14px;color:var(--mute);border-top:1.5px solid var(--line)}
 footer a{color:var(--teal)}
 @media(max-width:820px){.stage,.two,.cols{grid-template-columns:minmax(0,1fr)}.figbox{border-right:0;border-bottom:1.5px solid var(--line)}.row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.bar{height:auto;min-height:34px;white-space:normal;line-height:1.3;padding-block:6px}}
 @media(max-width:600px){.arr{display:none}.copy{padding:18px 16px}.figbox{padding:10px}}
 @media(prefers-reduced-motion:no-preference){.rail{scroll-behavior:smooth}}
 </style>
 
 <section class="band"><div class="in">
+<div class="lang" role="group" aria-label="Language / 语言"><button data-l="en">English</button><button data-l="zh" lang="zh-Hans">中文</button></div>
 <div class="by">Process control explainer · Jia Le Lim</div>
 <h1>A fab builds chips one layer at a time. KLA checks each layer before the next one covers it.</h1>
 <p class="lede">The fab runs the same loop again and again: deposit, pattern, etch, clean, polish. KLA tools sit between those steps. <b>Metrology</b> asks “is it the right size and in the right place?” <b>Inspection</b> asks “is anything there that shouldn’t be?”</p>
@@ -142,6 +145,157 @@ footer a{color:var(--teal)}
 
 <script>
 {
+const ZH={
+"KLA in the wafer fab": "KLA 在晶圆厂中的作用",
+"Process control explainer · Jia Le Lim": "制程控制讲解 · Jia Le Lim",
+"A fab builds chips one layer at a time. KLA checks each layer before the next one covers it.": "晶圆厂逐层制造芯片。在下一层覆盖之前，KLA 会检查每一层。",
+"The fab runs the same loop again and again: deposit, pattern, etch, clean, polish. KLA tools sit between those steps.": "晶圆厂不断重复同一循环：沉积、图形化、刻蚀、清洗、抛光。KLA 设备位于这些步骤之间。",
+"Metrology": "量测",
+"asks “is it the right size and in the right place?”": "要回答：“尺寸和位置对不对？”",
+"Inspection": "检测",
+"asks “is anything there that shouldn’t be?”": "要回答：“有没有不该出现的东西？”",
+"Teal": "青色",
+"= KLA check": "= KLA 检查",
+"Dashed = only when the layer needs it": "虚线 = 该层需要时才进行",
+"Quality OK → next layer, loop repeats": "质量合格 → 进入下一层，循环重复",
+"One simplified layer. Cross-sections are schematic, readings and limits are made-up examples. Use ← → keys to step through.": "这里只展示简化的一层。剖面图为示意图，读数和限值均为虚构示例。可用 ← → 键切换步骤。",
+"Three jobs KLA does for the fab": "KLA 为晶圆厂做的三件事",
+"Measure": "测量",
+"Film thickness, line width (CD) and overlay. Numbers compared against a spec, like a ruler for features thousands of times thinner than a hair.": "测量膜厚、线宽（CD）和套刻误差，并与规格比较。就像一把尺，量的是比头发细几千倍的结构。",
+"Find": "发现",
+"Scans the whole wafer for particles, scratches, residue and broken patterns, often by comparing each chip with its neighbours.": "扫描整片晶圆，寻找颗粒、划痕、残留物和图形缺损，通常是将每颗芯片与相邻芯片比较。",
+"Explain": "分析",
+"Review and data": "复查与数据",
+"Zooms in on flagged spots with an electron microscope, classifies them and links them back to the tool or step that caused them.": "用电子显微镜放大可疑位置，对缺陷分类，并追溯到造成缺陷的设备或步骤。",
+"The earlier a problem is caught, the cheaper the fix": "问题发现得越早，修复成本越低",
+"Illustrative only: relative effort and value at risk, not real costs.": "仅为示意：表示相对工作量和风险价值，不是实际成本。",
+"How I would explain it in an interview": "面试时我会这样解释",
+"“Making a chip means repeating deposit, pattern, etch, clean and polish for many layers. KLA doesn’t build the chip. It measures and inspects the wafer between those steps, so engineers catch a problem while it can still be reworked, find which tool caused it, and protect yield.”": "“制造芯片，就是一层一层重复沉积、图形化、刻蚀、清洗和抛光。KLA 并不制造芯片，而是在这些步骤之间对晶圆进行量测和检测，让工程师在还能返工时发现问题，找出是哪台设备造成的，并保护良率。”",
+"Showing value to a customer": "向客户展示价值",
+"Ask which defects actually hurt electrical performance and yield.": "先问清哪些缺陷真正影响电性能和良率。",
+"Run two inspection recipes on the same wafers and score them against a reviewed set of known defects: real defects caught, nuisance detections, wafers per hour.": "在同一批晶圆上运行两套检测程序，并与已复查确认的缺陷对比：检出的真实缺陷、误报数量、每小时晶圆数。",
+"Recommend the recipe that fits their sensitivity and throughput needs, and show where earlier detection would have saved wafers.": "推荐符合客户灵敏度和产能需求的程序，并说明更早发现问题能在哪里挽救晶圆。",
+"Independent educational demo. No customer or KLA data. The fab owns process decisions and confirms yield through electrical testing. Tool names are examples of KLA product families; check KLA’s site for the current line-up.": "独立学习演示，不含客户或 KLA 数据。制程决定由晶圆厂负责，良率通过电性测试确认。设备名称为 KLA 产品系列示例，最新产品请查看 KLA 官网。",
+"KLA products": "KLA 产品",
+"ASML: How microchips are made": "ASML：芯片是如何制造的",
+"Edge thickness": "边缘厚度",
+"target 100 ± 3 nm": "目标 100 ± 3 nm",
+"Adjust the deposition recipe. The film can often be stripped and re-deposited.": "调整沉积工艺参数。薄膜通常可以去除后重新沉积。",
+"Overlay error": "套刻误差",
+"limit 3 nm": "上限 3 nm",
+"Rework: strip the resist and expose again. Nothing has been cut yet, so this is the cheapest fix in the loop.": "返工：去除光刻胶后重新曝光。此时还没有刻蚀，所以是整个循环中成本最低的修复。",
+"Pattern defects flagged": "标记的图形缺陷",
+"limit 10 per wafer": "每片上限 10 个",
+"defects": "个缺陷",
+"Review flagged sites with an electron microscope. Etched material can’t be put back, so killer defects may mean scrap. Check the etch chamber.": "用电子显微镜复查标记位置。刻蚀掉的材料无法恢复，致命缺陷可能导致报废。应检查刻蚀腔室。",
+"Surface defects flagged": "标记的表面缺陷",
+"limit 12 per wafer": "每片上限 12 个",
+"Re-clean or re-polish if possible, and check the CMP pad and slurry before more wafers run.": "如有可能，重新清洗或抛光；继续处理晶圆前，先检查 CMP 抛光垫和抛光液。",
+"Deposition": "沉积",
+"Lay down a thin film": "沉积一层薄膜",
+"A thin layer of material, such as an insulating oxide, is grown or deposited over the whole wafer. It will become part of the circuit.": "在整片晶圆上生长或沉积一薄层材料，例如绝缘氧化物。它将成为电路的一部分。",
+"If the film is too thick or uneven, every step built on top inherits the error.": "如果薄膜过厚或不均匀，后续每一步都会受到影响。",
+"After deposition": "沉积后",
+"Film thickness": "薄膜厚度",
+"Is the film the right thickness everywhere?": "各处膜厚都合格吗？",
+"Optical thin-film metrology measures thickness at many sites, from the centre of the wafer to the edge.": "光学薄膜量测从晶圆中心到边缘，在多个位置测量厚度。",
+"Measuring thickness": "测量厚度",
+"Photolithography": "光刻",
+"Print the circuit pattern": "印制电路图形",
+"The wafer is coated with light-sensitive photoresist, exposed through a mask and developed. Openings in the resist show where material will be removed.": "在晶圆上涂覆光敏光刻胶，透过掩模曝光并显影。光刻胶的开口处就是要去除材料的位置。",
+"The pattern must land exactly on top of the layer below, to within a few nanometres.": "图形必须与下层精确对准，误差只能有几纳米。",
+"Resist pattern printed": "光刻胶图形已形成",
+"Overlay & CD": "套刻与线宽",
+"Is the pattern in the right place and the right size?": "图形的位置和尺寸正确吗？",
+"Overlay compares alignment marks on this layer with marks on the layer below. Critical dimension (CD) measures the width of the printed features.": "套刻量测比较本层与下层的对准标记。关键尺寸（CD）量测图形的线宽。",
+"Archer (overlay), SpectraShape (CD)": "Archer（套刻）、SpectraShape（CD）",
+"Checking alignment": "检查对准",
+"Etching": "刻蚀",
+"Cut the pattern into the film": "把图形刻入薄膜",
+"Plasma or chemicals remove the film wherever the resist is open. The resist protects everything else.": "等离子体或化学品去除开口处的薄膜，其余部分由光刻胶保护。",
+"Etching is permanent. Once material is gone, it can’t be put back.": "刻蚀不可逆。材料一旦去除，就无法恢复。",
+"Trenches etched": "沟槽已刻蚀",
+"Pattern defects": "图形缺陷",
+"Did etching leave any defects in the pattern?": "刻蚀后图形有缺陷吗？",
+"High-speed optical inspection compares each chip with its neighbours and flags differences: residue, bridges, missing pattern.": "高速光学检测将每颗芯片与相邻芯片比较，标记差异：残留、桥接、图形缺失。",
+"Broadband plasma inspection (29xx / 39xx), eDR e-beam review": "宽带等离子体光学检测（29xx / 39xx）、eDR 电子束复查",
+"Scanning for defects": "扫描缺陷",
+"Strip & clean": "去胶与清洗",
+"Remove the leftover resist": "去除剩余光刻胶",
+"The remaining photoresist is stripped and the wafer is cleaned so no residue is left in the trenches.": "去除剩余光刻胶并清洗晶圆，使沟槽内不留残留物。",
+"Leftover residue can block the next fill or short two lines together.": "残留物可能阻碍下一步填充，或使两条线路短路。",
+"Resist removed": "光刻胶已去除",
+"Ion implant": "离子注入",
+"Dope selected regions (if needed)": "对选定区域掺杂（如需要）",
+"On some layers, ions are fired into the exposed silicon to change how it conducts. This is how transistor regions are formed.": "在某些层，将离子射入裸露的硅中，改变其导电性。晶体管区域就是这样形成的。",
+"Only some layers need this step.": "只有部分层需要这一步。",
+"Ions implanted": "离子已注入",
+"CMP": "CMP",
+"Polish the surface flat (if needed)": "把表面抛平（如需要）",
+"Trenches are filled (for example with copper), then chemical mechanical planarization grinds the excess off so the surface is flat.": "先填充沟槽（例如用铜），再以化学机械抛光磨去多余部分，使表面平整。",
+"The next layer needs a flat surface to print sharply.": "下一层需要平整的表面，才能印出清晰图形。",
+"Filled and polished flat": "已填充并抛平",
+"Surface defects": "表面缺陷",
+"Is the surface clean enough for the next layer?": "表面是否足够干净，可以做下一层？",
+"Laser-scanning inspection looks for particles, scratches and residue left by polishing and cleaning.": "激光扫描检测寻找抛光和清洗后留下的颗粒、划痕和残留物。",
+"Surfscan, Puma": "Surfscan、Puma",
+"Scanning the surface": "扫描表面",
+"Quality OK?": "质量合格？",
+"Quality acceptable?": "质量是否合格？",
+"Wafer map of surface defects": "表面缺陷晶圆图",
+"Each dot is one detection. A grid square is one chip.": "每个点代表一次检出，每个方格代表一颗芯片。",
+"Silicon wafer": "硅晶圆",
+"Thin film": "薄膜",
+"Centre 100 nm": "中心 100 nm",
+"Light reflected off the film": "薄膜反射的光",
+"Film": "薄膜",
+"Copper fill in each trench": "每条沟槽中的铜填充",
+"Photoresist": "光刻胶",
+"Dashed = target from the layer below": "虚线 = 下层的目标位置",
+"Plasma removes film through each opening": "等离子体通过开口去除薄膜",
+"Ion beam": "离子束",
+"Doped regions (purple)": "掺杂区域（紫色）",
+"Excess copper polished away": "多余的铜被抛除",
+"scratch": "划痕",
+"Laser scans the surface for particles and scratches": "激光扫描表面的颗粒和划痕",
+"Decision": "判定",
+"If required": "如需要",
+"Fab step": "制程步骤",
+"Pass, continue": "合格，继续",
+"Out of spec, hold": "超出规格，暂停",
+"Wafer moves to the next step.": "晶圆进入下一步。",
+"← Back": "← 返回",
+"Quality gate": "质量关卡",
+"Engineers look at every check for this layer before the wafer moves on.": "晶圆继续之前，工程师会查看这一层的所有检查结果。",
+"Overlay": "套刻",
+"Pass": "合格",
+"Hold": "暂停",
+"No: hold and investigate": "否：暂停并调查",
+"Hold lot": "暂停批次",
+"Review defects": "复查缺陷",
+"Rework or scrap": "返工或报废",
+"Fix it and re-check": "修复并重新检查",
+"Yes: release to the next layer": "是：放行至下一层",
+"Next layer": "下一层",
+"…same loop": "……重复循环",
+"A modern chip repeats this loop for dozens of layers, with KLA checks at each one. Try moving a slider out of spec to see the other path.": "现代芯片要重复这一循环数十层，每层都有 KLA 检查。试着把滑块移到规格之外，看看另一条路径。",
+"KLA check": "KLA 检查",
+"Example KLA tools:": "KLA 设备示例：",
+"Fab step · only if the layer needs it": "制程步骤 · 仅在该层需要时",
+"Caught after lithography": "光刻后发现",
+"Strip resist and reprint": "去胶后重新光刻",
+"Caught after etch": "刻蚀后发现",
+"Material removed, may scrap the wafer": "材料已去除，晶圆可能报废",
+"Caught after more layers": "多做几层后才发现",
+"Many process steps wasted": "浪费大量制程步骤",
+"Caught at final electrical test": "最终电性测试时才发现",
+"Weeks of output and many wafers affected": "影响数周产量和大量晶圆"
+};
+let lang='en';const missing=window.missing=new Set();
+try{lang=localStorage.getItem('kla-lang')||'en'}catch(e){}
+if(location.hash==='#zh')lang='zh';if(location.hash==='#en')lang='en';
+const tr=x=>{if(lang!=='zh')return x;if(ZH[x]===undefined){if(/[a-z]{3}/i.test(x)&&!/[\u4e00-\u9fff]/.test(x))missing.add(x);return x}return ZH[x]},L=(en,zh)=>lang==='zh'?zh:en;
+const fixed=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(n.data.trim()&&!n.parentNode.closest('script,style,title,.lang,.arr,#layer'))fixed.push([n,n.data])}
 const $=id=>document.getElementById(id);
 const C={
  film:{v:101,min:90,max:110,unit:'nm',label:'Edge thickness',spec:'target 100 ± 3 nm',ok:v=>Math.abs(v-100)<=3,fix:'Adjust the deposition recipe. The film can often be stripped and re-deposited.'},
@@ -165,18 +319,18 @@ const N=[
 let cur=0,layer=1;
 const st={dep:0,film:0,litho:1,ovl:1,etch:2,pat:2,strip:3,imp:4,cmp:5,surf:5};
 const T=[150,290,430],TW=60;
-function txt(x,y,s,o=''){return `<text x="${x}" y="${y}" font-size="15" font-family="Libre Franklin,system-ui" ${o}>${s}</text>`}
+function txt(x,y,s,o=''){return `<text x="${x}" y="${y}" font-size="15" font-family="Libre Franklin,system-ui" ${o}>${tr(s)}</text>`}
 function rect(x,y,w,h,f,o=''){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`}
 function draw(){
  const n=N[cur],svg=$('fig');let s='';
- svg.setAttribute('aria-label',n.s);
+ svg.setAttribute('aria-label',tr(n.s));
  if(n.g){
   const v=C.surface.v;
   s+=`<defs><clipPath id="wf"><circle cx="300" cy="170" r="128"/></clipPath></defs><circle cx="300" cy="170" r="128" fill="#c9d6df" stroke="#7b8a95" stroke-width="3"/><g clip-path="url(#wf)" stroke="#9fb1bd" stroke-width="1">`;
   for(let d=-120;d<=120;d+=30)s+=`<path d="M${300+d} 40V300M170 ${170+d}H430"/>`;
   s+='</g>';
   for(let k=0;k<v;k++){const r=118*Math.sqrt((k+.5)/40),a=k*2.39996;s+=`<circle cx="${300+r*Math.cos(a)}" cy="${170+r*Math.sin(a)}" r="4.5" fill="#c21f55" stroke="#fff" stroke-width="1"/>`}
-  s+=txt(300,26,`Wafer map · ${v} surface defects flagged`,'text-anchor="middle" fill="var(--ink)" font-weight="600"');
+  s+=txt(300,26,L(`Wafer map · ${v} surface defects flagged`,`晶圆图 · 标记了 ${v} 个表面缺陷`),'text-anchor="middle" fill="var(--ink)" font-weight="600"');
   s+=txt(300,322,'Each dot is one detection. A grid square is one chip.','text-anchor="middle" fill="var(--mute)" font-size="13"');
   svg.innerHTML=s;return;
  }
@@ -192,7 +346,7 @@ function draw(){
    const ok=C.film.ok(C.film.v),col=ok?'#0d7680':'#c21f55';
    s+=`<path d="M300 160V230M294 166l6-6 6 6M294 224l6 6 6-6" stroke="#0d7680" stroke-width="2" fill="none"/>`;
    s+=`<path d="M530 ${160-d}V230M524 ${166-d}l6-6 6 6M524 224l6 6 6-6" stroke="${col}" stroke-width="2" fill="none"/>`;
-   s+=txt(300,148,'Centre 100 nm','text-anchor="middle" fill="var(--ink)"')+txt(530,148-Math.max(d,0),`Edge ${C.film.v} nm`,`text-anchor="middle" fill="${ok?'var(--teal)':'var(--claret)'}" font-weight="700"`);
+   s+=txt(300,148,'Centre 100 nm','text-anchor="middle" fill="var(--ink)"')+txt(530,148-Math.max(d,0),L(`Edge ${C.film.v} nm`,`边缘 ${C.film.v} nm`),`text-anchor="middle" fill="${ok?'var(--teal)':'var(--claret)'}" font-weight="700"`);
    s+=`<path d="M300 72v40M530 72v${Math.max(10,40-Math.max(d,0)-20)}" stroke="var(--mute)" stroke-dasharray="3 4"/>`+txt(415,66,'Light reflected off the film','text-anchor="middle" fill="var(--mute)" font-size="13"');
   }
  }else{
@@ -210,13 +364,13 @@ function draw(){
   const ok=C.overlay.ok(C.overlay.v);
   for(const x of T)s+=rect(x,124,TW,42,'none','stroke="#0d7680" stroke-width="2" stroke-dasharray="5 4"');
   s+=txt(560,84,'Dashed = target from the layer below','text-anchor="end" fill="var(--teal)" font-size="13"');
-  if(sh)s+=`<path d="M${T[1]} 108H${T[1]+sh}" stroke="${ok?'#0d7680':'#c21f55'}" stroke-width="3"/>`+txt(T[1]+sh/2,102,`${C.overlay.v} nm off`,`text-anchor="middle" fill="${ok?'var(--teal)':'var(--claret)'}" font-weight="700" font-size="14"`);
+  if(sh)s+=`<path d="M${T[1]} 108H${T[1]+sh}" stroke="${ok?'#0d7680':'#c21f55'}" stroke-width="3"/>`+txt(T[1]+sh/2,102,L(`${C.overlay.v} nm off`,`偏移 ${C.overlay.v} nm`),`text-anchor="middle" fill="${ok?'var(--teal)':'var(--claret)'}" font-weight="700" font-size="14"`);
  }
  if(n.id==='etch')s+=txt(300,66,'Plasma removes film through each opening','text-anchor="middle" fill="var(--mute)" font-size="13"')+T.map(x=>`<path d="M${x+30} 76V118M${x+24} 112l6 6 6-6" stroke="var(--mute)" stroke-width="2" fill="none"/>`).join('');
  if(n.id==='pat'){
   const P=[[180,200],[320,214],[460,188],[90,150],[372,150],[170,222],[520,150],[260,150]],m=Math.min(8,Math.ceil(C.pattern.v/5));
   P.slice(0,m).forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="9" fill="#c21f55" stroke="#fff" stroke-width="2"/>`);
-  s+=txt(560,66,`${C.pattern.v} defects flagged on the wafer`,'text-anchor="end" fill="var(--claret)" font-size="14" font-weight="600"');
+  s+=txt(560,66,L(`${C.pattern.v} defects flagged on the wafer`,`晶圆上标记了 ${C.pattern.v} 个缺陷`),'text-anchor="end" fill="var(--claret)" font-size="14" font-weight="600"');
  }
  if(n.id==='imp'){
   s+=T.map(x=>[12,30,48].map(o=>`<path d="M${x+o} 70V150M${x+o-5} 144l5 6 5-6" stroke="#9b6fd0" stroke-width="2" fill="none"/>`).join('')).join('');
@@ -232,31 +386,31 @@ function draw(){
  svg.innerHTML=s;
 }
 function rail(){
- $('rail').innerHTML=N.map((n,i)=>`<button role="tab" aria-selected="${i===cur}" class="n${n.k?' k':''}${n.g?' g':''}${n.opt?' opt':''}${i===cur?' on':''}" data-i="${i}"><small>${n.k?'KLA · '+n.k:n.g?'Decision':n.opt?'If required':'Fab step'}</small>${n.name}</button>`).join('');
+ $('rail').innerHTML=N.map((n,i)=>`<button role="tab" aria-selected="${i===cur}" class="n${n.k?' k':''}${n.g?' g':''}${n.opt?' opt':''}${i===cur?' on':''}" data-i="${i}"><small>${n.k?'KLA · '+tr(n.k):tr(n.g?'Decision':n.opt?'If required':'Fab step')}</small>${tr(n.name)}</button>`).join('');
  $('rail').querySelectorAll('.n').forEach(b=>b.onclick=()=>go(+b.dataset.i));
  const a=$('rail').children[cur];a&&a.scrollIntoView({block:'nearest',inline:'center'});
- $('pv').disabled=cur===0;$('layer').textContent='Layer '+layer;
+ $('pv').disabled=cur===0;$('layer').textContent=L('Layer '+layer,'第 '+layer+' 层');
 }
 function reading(c){
  const o=C[c],ok=o.ok(o.v);
- return `<div class="read"><label for="rng">${o.label}<span>${o.spec}</span></label><input type="range" id="rng" min="${o.min}" max="${o.max}" value="${o.v}"><div class="res ${ok?'ok':'bad'}" id="res">${o.v} ${o.unit} · ${ok?'Pass, continue':'Out of spec, hold'}</div><p id="act" style="margin:6px 0 0;font-size:15px">${ok?'Wafer moves to the next step.':o.fix}</p></div>`;
+ return `<div class="read"><label for="rng">${tr(o.label)}<span>${tr(o.spec)}</span></label><input type="range" id="rng" min="${o.min}" max="${o.max}" value="${o.v}"><div class="res ${ok?'ok':'bad'}" id="res">${o.v} ${tr(o.unit)} · ${tr(ok?'Pass, continue':'Out of spec, hold')}</div><p id="act" style="margin:6px 0 0;font-size:15px">${tr(ok?'Wafer moves to the next step.':o.fix)}</p></div>`;
 }
 function copy(){
  const n=N[cur];let h;
- const nav=`<div class="nav"><button id="b1" ${cur?'':'disabled'}>← Back</button><button class="pri" id="b2">${n.g?'':'Next: '+N[cur+1].name+' →'}</button></div>`;
+ const nav=`<div class="nav"><button id="b1" ${cur?'':'disabled'}>${tr('← Back')}</button><button class="pri" id="b2">${n.g?'':L('Next: ','下一步：')+tr(N[cur+1].name)+' →'}</button></div>`;
  if(n.g){
   const ks=Object.keys(C),bad=ks.filter(k=>!C[k].ok(C[k].v)),nm={film:'Film thickness',overlay:'Overlay',pattern:'Pattern defects',surface:'Surface defects'};
-  h=`<div class="kick g">Quality gate</div><h2>${n.t}</h2><p>Engineers look at every check for this layer before the wafer moves on.</p><div class="chk">${ks.map(k=>`<span>${nm[k]}: ${C[k].v} ${C[k].unit}</span><span class="chip${C[k].ok(C[k].v)?'':' bad'}">${C[k].ok(C[k].v)?'Pass':'Hold'}</span>`).join('')}</div>`;
-  h+=bad.length?`<div class="res bad">No: hold and investigate</div><div class="path bad"><span>Hold lot</span><i>→</i><span>Review defects</span><i>→</i><span>Rework or scrap</span></div><ul class="fix">${bad.map(k=>`<li><b>${nm[k]}:</b> ${C[k].fix}</li>`).join('')}</ul><div class="nav"><button id="b1">← Back</button><button class="pri" id="fixall">Fix it and re-check</button></div>`
-   :`<div class="res ok">Yes: release to the next layer</div><div class="path"><span>Next layer</span><i>→</i><span>Deposition</span><i>→</i><span>…same loop</span></div><p>A modern chip repeats this loop for dozens of layers, with KLA checks at each one. Try moving a slider out of spec to see the other path.</p><div class="nav"><button id="b1">← Back</button><button class="pri" id="nextl">Start layer ${layer+1} →</button></div>`;
+  h=`<div class="kick g">${tr('Quality gate')}</div><h2>${tr(n.t)}</h2><p>${tr('Engineers look at every check for this layer before the wafer moves on.')}</p><div class="chk">${ks.map(k=>`<span>${tr(nm[k])}${L(': ','：')}${C[k].v} ${tr(C[k].unit)}</span><span class="chip${C[k].ok(C[k].v)?'':' bad'}">${tr(C[k].ok(C[k].v)?'Pass':'Hold')}</span>`).join('')}</div>`;
+  h+=bad.length?`<div class="res bad">${tr('No: hold and investigate')}</div><div class="path bad"><span>${tr('Hold lot')}</span><i>→</i><span>${tr('Review defects')}</span><i>→</i><span>${tr('Rework or scrap')}</span></div><ul class="fix">${bad.map(k=>`<li><b>${tr(nm[k])}${L(':','：')}</b> ${tr(C[k].fix)}</li>`).join('')}</ul><div class="nav"><button id="b1">${tr('← Back')}</button><button class="pri" id="fixall">${tr('Fix it and re-check')}</button></div>`
+   :`<div class="res ok">${tr('Yes: release to the next layer')}</div><div class="path"><span>${tr('Next layer')}</span><i>→</i><span>${tr('Deposition')}</span><i>→</i><span>${tr('…same loop')}</span></div><p>${tr('A modern chip repeats this loop for dozens of layers, with KLA checks at each one. Try moving a slider out of spec to see the other path.')}</p><div class="nav"><button id="b1">${tr('← Back')}</button><button class="pri" id="nextl">${L('Start layer '+(layer+1),'开始第 '+(layer+1)+' 层')} →</button></div>`;
  }else if(n.k){
-  h=`<div class="kick k">KLA check · ${n.k}</div><h2>${n.t}</h2><p>${n.b}</p>${reading(n.c)}<div class="tools">Example KLA tools: ${n.tools}</div>${nav}`;
+  h=`<div class="kick k">${tr('KLA check')} · ${tr(n.k)}</div><h2>${tr(n.t)}</h2><p>${tr(n.b)}</p>${reading(n.c)}<div class="tools">${tr('Example KLA tools:')} ${tr(n.tools)}</div>${nav}`;
  }else{
-  h=`<div class="kick">${n.opt?'Fab step · only if the layer needs it':'Fab step'}</div><h2>${n.t}</h2><p>${n.b}</p><p class="why">${n.w}</p>${nav}`;
+  h=`<div class="kick">${tr(n.opt?'Fab step · only if the layer needs it':'Fab step')}</div><h2>${tr(n.t)}</h2><p>${tr(n.b)}</p><p class="why">${tr(n.w)}</p>${nav}`;
  }
  $('copy').innerHTML=h;
  const r=$('rng');
- if(r)r.oninput=()=>{const o=C[n.c];o.v=+r.value;const ok=o.ok(o.v);$('res').className='res '+(ok?'ok':'bad');$('res').textContent=`${o.v} ${o.unit} · ${ok?'Pass, continue':'Out of spec, hold'}`;$('act').textContent=ok?'Wafer moves to the next step.':o.fix;draw()};
+ if(r)r.oninput=()=>{const o=C[n.c];o.v=+r.value;const ok=o.ok(o.v);$('res').className='res '+(ok?'ok':'bad');$('res').textContent=`${o.v} ${tr(o.unit)} · ${tr(ok?'Pass, continue':'Out of spec, hold')}`;$('act').textContent=tr(ok?'Wafer moves to the next step.':o.fix);draw()};
  $('b1')&&($('b1').onclick=()=>go(cur-1));
  $('b2')&&($('b2').onclick=()=>go(cur+1));
  $('nextl')&&($('nextl').onclick=()=>{layer++;go(0)});
@@ -267,8 +421,14 @@ $('pv').onclick=()=>go(cur-1);
 $('nx').onclick=()=>cur===N.length-1?(layer++,go(0)):go(cur+1);
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(Math.min(cur+1,N.length-1));if(e.key==='ArrowLeft')go(cur-1)});
 const cost=[['Caught after lithography',14,'Strip resist and reprint',0],['Caught after etch',38,'Material removed, may scrap the wafer',1],['Caught after more layers',68,'Many process steps wasted',1],['Caught at final electrical test',100,'Weeks of output and many wafers affected',1]];
-$('cost').innerHTML=cost.map(([a,w,t,r])=>`<div class="row"><b>${a}</b><div class="bar${r?' r':''}" style="width:${w}%;min-width:44px" title="${t}">${w>30?t:''}</div></div>${w<=30?`<div class="row"><span></span><span style="font-size:14px;color:var(--mute);margin-top:-6px">${t}</span></div>`:''}`).join('');
-go(0);
+const costs=()=>$('cost').innerHTML=cost.map(([a,w,t,r])=>`<div class="row"><b>${tr(a)}</b><div class="bar${r?' r':''}" style="width:${w}%;min-width:44px" title="${tr(t)}">${w>30?tr(t):''}</div></div>${w<=30?`<div class="row"><span></span><span style="font-size:14px;color:var(--mute);margin-top:-6px">${tr(t)}</span></div>`:''}`).join('');
+function setLang(l,save){lang=l;document.documentElement.lang=l==='zh'?'zh-Hans':'en';document.title=tr('KLA in the wafer fab');
+ for(const [n,d] of fixed)n.data=d.replace(d.trim(),()=>tr(d.trim()));
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ if(save)try{localStorage.setItem('kla-lang',l)}catch(e){}
+ costs();go(cur)}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l,1));
+setLang(lang);
 }
 </script>
 
