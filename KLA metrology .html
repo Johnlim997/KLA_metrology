@@ -1,0 +1,275 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>KLA in the wafer fab</title>
+<meta name="claude:search" content="An interactive explainer of where KLA's metrology and inspection checks sit in a semiconductor wafer fabrication loop. Click through deposition, lithography, etching, cleaning, implant and polishing, move sliders to simulate readings, and see whether a wafer passes the quality gate or is held for rework. Schematic wafer cross-sections, a process flow rail and interview talking points.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f5e8e3);--mute:light-dark(#5b4e4a,#c3b1aa);
+--card:light-dark(#fff8f5,#2a1f1b);--fig:light-dark(#fffdfb,#241b18);--line:light-dark(#e6bfb4,#4a3832);
+--teal:light-dark(#0d7680,#4fb7bf);--tealbg:light-dark(#d3ebeb,#163a3c);
+--claret:light-dark(#990f3d,#ef7097);--claretbg:light-dark(#f8d0da,#4a202c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:auto}
+h1{font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:6px 0 14px;max-width:20ch}
+h2{font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:4px 0 12px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.by{font-size:14px;color:var(--mute)}
+.lede{font-size:18px;color:var(--mute);max-width:60ch}
+.lede b{color:var(--teal)}
+button{font:600 15px "Libre Franklin",system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* rail */
+.railwrap{display:flex;gap:8px;align-items:center;margin-top:22px}
+.rail{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;flex:1}
+.n{flex:none;scroll-snap-align:start;text-align:left;width:142px;padding:8px 10px;line-height:1.25;position:relative}
+.n small{display:block;font-weight:500;font-size:13px;color:var(--mute);margin-bottom:2px}
+.n.k{background:var(--tealbg);border-color:var(--teal)}
+.n.k small{color:var(--teal)}
+.n.g{background:var(--claretbg);border-color:var(--claret)}
+.n.g small{color:var(--claret)}
+.n.on{outline:3px solid var(--ink);outline-offset:1px}
+.n.opt{border-style:dashed}
+.arr{flex:none;width:36px;padding:0;font-size:18px}
+.loop{font-size:14px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap;margin-top:2px}
+.loop b{color:var(--teal)}
+/* stage */
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;margin-top:14px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.figbox{background:var(--fig);padding:18px;border-right:1.5px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+svg{width:100%;height:auto;display:block}
+.copy{padding:22px 24px;display:flex;flex-direction:column}
+.kick{font-size:14px;font-weight:600;color:var(--mute)}
+.kick.k{color:var(--teal)}.kick.g{color:var(--claret)}
+.why{border-left:4px solid var(--line);padding:4px 0 4px 12px;color:var(--mute);margin:6px 0 14px}
+.read{background:var(--fig);border:1.5px solid var(--line);border-radius:12px;padding:14px;margin:8px 0 12px}
+.read label{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:600}
+.read label span{color:var(--mute);font-weight:500;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--teal);height:32px}
+.res{font-weight:800;font-size:20px}
+.ok{color:var(--teal)}.bad{color:var(--claret)}
+.tools{font-size:14px;color:var(--mute);margin-top:auto;padding-top:10px}
+.nav{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.chk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin:8px 0 14px;font-size:15px}
+.chip{font-weight:700;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--tealbg);color:var(--teal);align-self:center}
+.chip.bad{background:var(--claretbg);color:var(--claret)}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:600;margin:6px 0 12px}
+.path span{padding:6px 10px;border-radius:8px;background:var(--tealbg);color:var(--teal)}
+.path.bad span{background:var(--claretbg);color:var(--claret)}
+.path i{font-style:normal;color:var(--mute)}
+ul.fix{margin:0 0 12px;padding-left:18px}ul.fix li{margin-bottom:6px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+/* lower */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.col{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.col .big{font-weight:800;font-size:22px;color:var(--teal);margin-bottom:4px}
+.col p{font-size:15px;color:var(--mute);margin:0}
+.cost{margin-top:16px;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center}
+.bar{height:34px;border-radius:6px;background:var(--teal);color:#fff;display:flex;align-items:center;padding:0 10px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden}
+.bar.r{background:var(--claret)}
+.row b{font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:12px}
+blockquote{margin:0;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:20px 22px;font-size:18px;line-height:1.5}
+ol.pts{margin:0;padding-left:20px}ol.pts li{margin-bottom:10px}
+footer{font-size:14px;color:var(--mute);border-top:1.5px solid var(--line)}
+footer a{color:var(--teal)}
+@media(max-width:820px){.stage,.two,.cols{grid-template-columns:minmax(0,1fr)}.figbox{border-right:0;border-bottom:1.5px solid var(--line)}.row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.arr{display:none}.copy{padding:18px 16px}.figbox{padding:10px}}
+@media(prefers-reduced-motion:no-preference){.rail{scroll-behavior:smooth}}
+</style>
+
+<section class="band"><div class="in">
+<div class="by">Process control explainer · Jia Le Lim</div>
+<h1>A fab builds chips one layer at a time. KLA checks each layer before the next one covers it.</h1>
+<p class="lede">The fab runs the same loop again and again: deposit, pattern, etch, clean, polish. KLA tools sit between those steps. <b>Metrology</b> asks “is it the right size and in the right place?” <b>Inspection</b> asks “is anything there that shouldn’t be?”</p>
+
+<div class="railwrap">
+<button class="arr" id="pv" aria-label="Previous step">←</button>
+<div class="rail" id="rail" role="tablist" aria-label="Process steps"></div>
+<button class="arr" id="nx" aria-label="Next step">→</button>
+</div>
+<div class="loop"><span id="layer">Layer 1</span><span><b>Teal</b> = KLA check</span><span>Dashed = only when the layer needs it</span><span>Quality OK → next layer, loop repeats</span></div>
+
+<div class="stage">
+<div class="figbox"><svg id="fig" viewBox="0 0 600 330" role="img" aria-label="Wafer cross-section"></svg></div>
+<div class="copy" id="copy" aria-live="polite"></div>
+</div>
+<p class="note">One simplified layer. Cross-sections are schematic, readings and limits are made-up examples. Use ← → keys to step through.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+<h2>Three jobs KLA does for the fab</h2>
+<div class="cols">
+<div class="col"><div class="big">Measure</div><h3>Metrology</h3><p>Film thickness, line width (CD) and overlay. Numbers compared against a spec, like a ruler for features thousands of times thinner than a hair.</p></div>
+<div class="col"><div class="big">Find</div><h3>Inspection</h3><p>Scans the whole wafer for particles, scratches, residue and broken patterns, often by comparing each chip with its neighbours.</p></div>
+<div class="col"><div class="big">Explain</div><h3>Review and data</h3><p>Zooms in on flagged spots with an electron microscope, classifies them and links them back to the tool or step that caused them.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+<h2>The earlier a problem is caught, the cheaper the fix</h2>
+<p class="lede" style="font-size:16px">Illustrative only: relative effort and value at risk, not real costs.</p>
+<div class="cost" id="cost"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+<h2>How I would explain it in an interview</h2>
+<div class="two">
+<blockquote>“Making a chip means repeating deposit, pattern, etch, clean and polish for many layers. KLA doesn’t build the chip. It measures and inspects the wafer between those steps, so engineers catch a problem while it can still be reworked, find which tool caused it, and protect yield.”</blockquote>
+<div>
+<h3>Showing value to a customer</h3>
+<ol class="pts">
+<li>Ask which defects actually hurt electrical performance and yield.</li>
+<li>Run two inspection recipes on the same wafers and score them against a reviewed set of known defects: real defects caught, nuisance detections, wafers per hour.</li>
+<li>Recommend the recipe that fits their sensitivity and throughput needs, and show where earlier detection would have saved wafers.</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<footer class="band"><div class="in">
+<p>Independent educational demo. No customer or KLA data. The fab owns process decisions and confirms yield through electrical testing. Tool names are examples of KLA product families; check KLA’s site for the current line-up.</p>
+<p><a href="https://www.kla.com/products">KLA products</a> · <a href="https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made">ASML: How microchips are made</a></p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const C={
+ film:{v:101,min:90,max:110,unit:'nm',label:'Edge thickness',spec:'target 100 ± 3 nm',ok:v=>Math.abs(v-100)<=3,fix:'Adjust the deposition recipe. The film can often be stripped and re-deposited.'},
+ overlay:{v:2,min:0,max:8,unit:'nm',label:'Overlay error',spec:'limit 3 nm',ok:v=>v<=3,fix:'Rework: strip the resist and expose again. Nothing has been cut yet, so this is the cheapest fix in the loop.'},
+ pattern:{v:4,min:0,max:40,unit:'defects',label:'Pattern defects flagged',spec:'limit 10 per wafer',ok:v=>v<=10,fix:'Review flagged sites with an electron microscope. Etched material can’t be put back, so killer defects may mean scrap. Check the etch chamber.'},
+ surface:{v:6,min:0,max:40,unit:'defects',label:'Surface defects flagged',spec:'limit 12 per wafer',ok:v=>v<=12,fix:'Re-clean or re-polish if possible, and check the CMP pad and slurry before more wafers run.'}
+};
+const N=[
+ {id:'dep',name:'Deposition',t:'Lay down a thin film',b:'A thin layer of material, such as an insulating oxide, is grown or deposited over the whole wafer. It will become part of the circuit.',w:'If the film is too thick or uneven, every step built on top inherits the error.',s:'After deposition'},
+ {id:'film',k:'Metrology',name:'Film thickness',c:'film',t:'Is the film the right thickness everywhere?',b:'Optical thin-film metrology measures thickness at many sites, from the centre of the wafer to the edge.',tools:'SpectraFilm',s:'Measuring thickness'},
+ {id:'litho',name:'Photolithography',t:'Print the circuit pattern',b:'The wafer is coated with light-sensitive photoresist, exposed through a mask and developed. Openings in the resist show where material will be removed.',w:'The pattern must land exactly on top of the layer below, to within a few nanometres.',s:'Resist pattern printed'},
+ {id:'ovl',k:'Metrology',name:'Overlay & CD',c:'overlay',t:'Is the pattern in the right place and the right size?',b:'Overlay compares alignment marks on this layer with marks on the layer below. Critical dimension (CD) measures the width of the printed features.',tools:'Archer (overlay), SpectraShape (CD)',s:'Checking alignment'},
+ {id:'etch',name:'Etching',t:'Cut the pattern into the film',b:'Plasma or chemicals remove the film wherever the resist is open. The resist protects everything else.',w:'Etching is permanent. Once material is gone, it can’t be put back.',s:'Trenches etched'},
+ {id:'pat',k:'Inspection',name:'Pattern defects',c:'pattern',t:'Did etching leave any defects in the pattern?',b:'High-speed optical inspection compares each chip with its neighbours and flags differences: residue, bridges, missing pattern.',tools:'Broadband plasma inspection (29xx / 39xx), eDR e-beam review',s:'Scanning for defects'},
+ {id:'strip',name:'Strip & clean',t:'Remove the leftover resist',b:'The remaining photoresist is stripped and the wafer is cleaned so no residue is left in the trenches.',w:'Leftover residue can block the next fill or short two lines together.',s:'Resist removed'},
+ {id:'imp',opt:1,name:'Ion implant',t:'Dope selected regions (if needed)',b:'On some layers, ions are fired into the exposed silicon to change how it conducts. This is how transistor regions are formed.',w:'Only some layers need this step.',s:'Ions implanted'},
+ {id:'cmp',opt:1,name:'CMP',t:'Polish the surface flat (if needed)',b:'Trenches are filled (for example with copper), then chemical mechanical planarization grinds the excess off so the surface is flat.',w:'The next layer needs a flat surface to print sharply.',s:'Filled and polished flat'},
+ {id:'surf',k:'Inspection',name:'Surface defects',c:'surface',t:'Is the surface clean enough for the next layer?',b:'Laser-scanning inspection looks for particles, scratches and residue left by polishing and cleaning.',tools:'Surfscan, Puma',s:'Scanning the surface'},
+ {id:'gate',g:1,name:'Quality OK?',t:'Quality acceptable?',s:'Wafer map of surface defects'}
+];
+let cur=0,layer=1;
+const st={dep:0,film:0,litho:1,ovl:1,etch:2,pat:2,strip:3,imp:4,cmp:5,surf:5};
+const T=[150,290,430],TW=60;
+function txt(x,y,s,o=''){return `<text x="${x}" y="${y}" font-size="15" font-family="Libre Franklin,system-ui" ${o}>${s}</text>`}
+function rect(x,y,w,h,f,o=''){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`}
+function draw(){
+ const n=N[cur],svg=$('fig');let s='';
+ svg.setAttribute('aria-label',n.s);
+ if(n.g){
+  const v=C.surface.v;
+  s+=`<defs><clipPath id="wf"><circle cx="300" cy="170" r="128"/></clipPath></defs><circle cx="300" cy="170" r="128" fill="#c9d6df" stroke="#7b8a95" stroke-width="3"/><g clip-path="url(#wf)" stroke="#9fb1bd" stroke-width="1">`;
+  for(let d=-120;d<=120;d+=30)s+=`<path d="M${300+d} 40V300M170 ${170+d}H430"/>`;
+  s+='</g>';
+  for(let k=0;k<v;k++){const r=118*Math.sqrt((k+.5)/40),a=k*2.39996;s+=`<circle cx="${300+r*Math.cos(a)}" cy="${170+r*Math.sin(a)}" r="4.5" fill="#c21f55" stroke="#fff" stroke-width="1"/>`}
+  s+=txt(300,26,`Wafer map · ${v} surface defects flagged`,'text-anchor="middle" fill="var(--ink)" font-weight="600"');
+  s+=txt(300,322,'Each dot is one detection. A grid square is one chip.','text-anchor="middle" fill="var(--mute)" font-size="13"');
+  svg.innerHTML=s;return;
+ }
+ const k=st[n.id],sh=n.id==='ovl'?C.overlay.v*5:0;
+ s+=txt(40,30,n.s,'fill="var(--ink)" font-weight="600"');
+ s+=rect(40,230,520,70,'#8f8b88')+txt(56,272,'Silicon wafer','fill="#fff"');
+ if(k>=4)for(const x of T)s+=`<ellipse cx="${x+30}" cy="232" rx="42" ry="15" fill="#9b6fd0"/>`;
+ if(k<2){
+  const d=n.id==='film'?(C.film.v-100)*4:0;
+  s+=`<polygon points="40,230 40,160 300,160 560,${160-d} 560,230" fill="#c9d6df" stroke="#7b8a95"/>`;
+  s+=txt(56,202,'Thin film','fill="#1a1817"');
+  if(n.id==='film'){
+   const ok=C.film.ok(C.film.v),col=ok?'#0d7680':'#c21f55';
+   s+=`<path d="M300 160V230M294 166l6-6 6 6M294 224l6 6 6-6" stroke="#0d7680" stroke-width="2" fill="none"/>`;
+   s+=`<path d="M530 ${160-d}V230M524 ${166-d}l6-6 6 6M524 224l6 6 6-6" stroke="${col}" stroke-width="2" fill="none"/>`;
+   s+=txt(300,148,'Centre 100 nm','text-anchor="middle" fill="var(--ink)"')+txt(530,148-Math.max(d,0),`Edge ${C.film.v} nm`,`text-anchor="middle" fill="${ok?'var(--teal)':'var(--claret)'}" font-weight="700"`);
+   s+=`<path d="M300 72v40M530 72v${Math.max(10,40-Math.max(d,0)-20)}" stroke="var(--mute)" stroke-dasharray="3 4"/>`+txt(415,66,'Light reflected off the film','text-anchor="middle" fill="var(--mute)" font-size="13"');
+  }
+ }else{
+  const segs=[[40,150],[210,290],[350,430],[490,560]];
+  for(const [a,b] of segs)s+=rect(a,160,b-a,70,'#c9d6df','stroke="#7b8a95"');
+  s+=txt(48,202,'Film','fill="#1a1817"');
+  if(k>=5){for(const x of T)s+=rect(x,160,TW,70,'#c4743f','stroke="#8a4a22"');s+=txt(300,320,'Copper fill in each trench','text-anchor="middle" fill="var(--mute)" font-size="13"')}
+ }
+ if(k===1||k===2){
+  const segs=[[40,150+sh],[210+sh,290+sh],[350+sh,430+sh],[490+sh,560]];
+  for(const [a,b] of segs)s+=rect(a,130,b-a,30,'#e0a63a','stroke="#9a6d17"');
+  s+=txt(48,120,'Photoresist','fill="var(--ink)"');
+ }
+ if(n.id==='ovl'){
+  const ok=C.overlay.ok(C.overlay.v);
+  for(const x of T)s+=rect(x,124,TW,42,'none','stroke="#0d7680" stroke-width="2" stroke-dasharray="5 4"');
+  s+=txt(560,84,'Dashed = target from the layer below','text-anchor="end" fill="var(--teal)" font-size="13"');
+  if(sh)s+=`<path d="M${T[1]} 108H${T[1]+sh}" stroke="${ok?'#0d7680':'#c21f55'}" stroke-width="3"/>`+txt(T[1]+sh/2,102,`${C.overlay.v} nm off`,`text-anchor="middle" fill="${ok?'var(--teal)':'var(--claret)'}" font-weight="700" font-size="14"`);
+ }
+ if(n.id==='etch')s+=txt(300,66,'Plasma removes film through each opening','text-anchor="middle" fill="var(--mute)" font-size="13"')+T.map(x=>`<path d="M${x+30} 76V118M${x+24} 112l6 6 6-6" stroke="var(--mute)" stroke-width="2" fill="none"/>`).join('');
+ if(n.id==='pat'){
+  const P=[[180,200],[320,214],[460,188],[90,150],[372,150],[170,222],[520,150],[260,150]],m=Math.min(8,Math.ceil(C.pattern.v/5));
+  P.slice(0,m).forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="9" fill="#c21f55" stroke="#fff" stroke-width="2"/>`);
+  s+=txt(560,66,`${C.pattern.v} defects flagged on the wafer`,'text-anchor="end" fill="var(--claret)" font-size="14" font-weight="600"');
+ }
+ if(n.id==='imp'){
+  s+=T.map(x=>[12,30,48].map(o=>`<path d="M${x+o} 70V150M${x+o-5} 144l5 6 5-6" stroke="#9b6fd0" stroke-width="2" fill="none"/>`).join('')).join('');
+  s+=txt(300,58,'Ion beam','text-anchor="middle" fill="#9b6fd0" font-weight="600"')+txt(560,322,'Doped regions (purple)','text-anchor="end" fill="var(--mute)" font-size="13"');
+ }
+ if(n.id==='cmp')s+=rect(40,132,520,28,'none','stroke="#c4743f" stroke-width="2" stroke-dasharray="6 5"')+txt(300,122,'Excess copper polished away','text-anchor="middle" fill="var(--mute)" font-size="13"');
+ if(n.id==='surf'){
+  const v=C.surface.v,m=Math.min(12,Math.ceil(v/3));
+  for(let i=0;i<m;i++)s+=`<circle cx="${60+i*43}" cy="${152-(i%3)*4}" r="${4+(i%2)*2}" fill="#c21f55"/>`;
+  if(v>12)s+=`<path d="M200 160q60 -6 140 0" stroke="#c21f55" stroke-width="3" fill="none"/>`+txt(270,144,'scratch','text-anchor="middle" fill="var(--claret)" font-size="13"');
+  s+=txt(300,66,'Laser scans the surface for particles and scratches','text-anchor="middle" fill="var(--mute)" font-size="13"');
+ }
+ svg.innerHTML=s;
+}
+function rail(){
+ $('rail').innerHTML=N.map((n,i)=>`<button role="tab" aria-selected="${i===cur}" class="n${n.k?' k':''}${n.g?' g':''}${n.opt?' opt':''}${i===cur?' on':''}" data-i="${i}"><small>${n.k?'KLA · '+n.k:n.g?'Decision':n.opt?'If required':'Fab step'}</small>${n.name}</button>`).join('');
+ $('rail').querySelectorAll('.n').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+ const a=$('rail').children[cur];a&&a.scrollIntoView({block:'nearest',inline:'center'});
+ $('pv').disabled=cur===0;$('layer').textContent='Layer '+layer;
+}
+function reading(c){
+ const o=C[c],ok=o.ok(o.v);
+ return `<div class="read"><label for="rng">${o.label}<span>${o.spec}</span></label><input type="range" id="rng" min="${o.min}" max="${o.max}" value="${o.v}"><div class="res ${ok?'ok':'bad'}" id="res">${o.v} ${o.unit} · ${ok?'Pass, continue':'Out of spec, hold'}</div><p id="act" style="margin:6px 0 0;font-size:15px">${ok?'Wafer moves to the next step.':o.fix}</p></div>`;
+}
+function copy(){
+ const n=N[cur];let h;
+ const nav=`<div class="nav"><button id="b1" ${cur?'':'disabled'}>← Back</button><button class="pri" id="b2">${n.g?'':'Next: '+N[cur+1].name+' →'}</button></div>`;
+ if(n.g){
+  const ks=Object.keys(C),bad=ks.filter(k=>!C[k].ok(C[k].v)),nm={film:'Film thickness',overlay:'Overlay',pattern:'Pattern defects',surface:'Surface defects'};
+  h=`<div class="kick g">Quality gate</div><h2>${n.t}</h2><p>Engineers look at every check for this layer before the wafer moves on.</p><div class="chk">${ks.map(k=>`<span>${nm[k]}: ${C[k].v} ${C[k].unit}</span><span class="chip${C[k].ok(C[k].v)?'':' bad'}">${C[k].ok(C[k].v)?'Pass':'Hold'}</span>`).join('')}</div>`;
+  h+=bad.length?`<div class="res bad">No: hold and investigate</div><div class="path bad"><span>Hold lot</span><i>→</i><span>Review defects</span><i>→</i><span>Rework or scrap</span></div><ul class="fix">${bad.map(k=>`<li><b>${nm[k]}:</b> ${C[k].fix}</li>`).join('')}</ul><div class="nav"><button id="b1">← Back</button><button class="pri" id="fixall">Fix it and re-check</button></div>`
+   :`<div class="res ok">Yes: release to the next layer</div><div class="path"><span>Next layer</span><i>→</i><span>Deposition</span><i>→</i><span>…same loop</span></div><p>A modern chip repeats this loop for dozens of layers, with KLA checks at each one. Try moving a slider out of spec to see the other path.</p><div class="nav"><button id="b1">← Back</button><button class="pri" id="nextl">Start layer ${layer+1} →</button></div>`;
+ }else if(n.k){
+  h=`<div class="kick k">KLA check · ${n.k}</div><h2>${n.t}</h2><p>${n.b}</p>${reading(n.c)}<div class="tools">Example KLA tools: ${n.tools}</div>${nav}`;
+ }else{
+  h=`<div class="kick">${n.opt?'Fab step · only if the layer needs it':'Fab step'}</div><h2>${n.t}</h2><p>${n.b}</p><p class="why">${n.w}</p>${nav}`;
+ }
+ $('copy').innerHTML=h;
+ const r=$('rng');
+ if(r)r.oninput=()=>{const o=C[n.c];o.v=+r.value;const ok=o.ok(o.v);$('res').className='res '+(ok?'ok':'bad');$('res').textContent=`${o.v} ${o.unit} · ${ok?'Pass, continue':'Out of spec, hold'}`;$('act').textContent=ok?'Wafer moves to the next step.':o.fix;draw()};
+ $('b1')&&($('b1').onclick=()=>go(cur-1));
+ $('b2')&&($('b2').onclick=()=>go(cur+1));
+ $('nextl')&&($('nextl').onclick=()=>{layer++;go(0)});
+ $('fixall')&&($('fixall').onclick=()=>{C.film.v=100;C.overlay.v=1;C.pattern.v=3;C.surface.v=5;go(cur)});
+}
+function go(i){if(i<0||i>=N.length)return;cur=i;rail();draw();copy()}
+$('pv').onclick=()=>go(cur-1);
+$('nx').onclick=()=>cur===N.length-1?(layer++,go(0)):go(cur+1);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(Math.min(cur+1,N.length-1));if(e.key==='ArrowLeft')go(cur-1)});
+const cost=[['Caught after lithography',14,'Strip resist and reprint',0],['Caught after etch',38,'Material removed, may scrap the wafer',1],['Caught after more layers',68,'Many process steps wasted',1],['Caught at final electrical test',100,'Weeks of output and many wafers affected',1]];
+$('cost').innerHTML=cost.map(([a,w,t,r])=>`<div class="row"><b>${a}</b><div class="bar${r?' r':''}" style="width:${w}%;min-width:44px" title="${t}">${w>30?t:''}</div></div>${w<=30?`<div class="row"><span></span><span style="font-size:14px;color:var(--mute);margin-top:-6px">${t}</span></div>`:''}`).join('');
+go(0);
+}
+</script>
+
+</body></html>
